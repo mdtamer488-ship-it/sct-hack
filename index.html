@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SCT FORHAD AI </title>
+
+<style>
+html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+
+iframe{
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    z-index: 1;
+}
+
+/* 🔹 HACKER FLOAT BOX */
+#dragBox{
+    position: fixed;
+    top: 80px;
+    left: 15px;
+    width: 180px;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(10px);
+    border-radius: 14px;
+    color: #fff;
+    z-index: 99999;
+    box-shadow: 0 0 15px rgba(0,255,150,0.4),
+                0 0 30px rgba(255,0,0,0.25);
+    touch-action: none;
+    border: 1px solid rgba(0,255,150,0.25);
+}
+
+/* HEADER */
+#boxHeader{
+    padding: 8px;
+    font-size: 13px;
+    text-align: center;
+    font-weight: bold;
+    letter-spacing: 1px;
+    background: linear-gradient(135deg,#ff1744,#ff9100);
+    border-radius: 14px 14px 0 0;
+    cursor: grab;
+    user-select: none;
+}
+
+/* BODY */
+#boxBody{
+    padding: 8px;
+    text-align: center;
+}
+
+input,button{
+    width:100%;
+    padding:1px;
+    border:none;
+    border-radius:7px;
+    font-size:12px;
+}
+
+input{
+    outline:none;
+    background:#111;
+    color:#FFBA25;
+    border:1px solid #0f03;
+}
+
+button{
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* BUTTONS */
+.startBtn{
+    background: linear-gradient(135deg,#00e676,#00c853);
+    color:#000;
+}
+
+.keyBtn{
+    margin-top:6px;
+    background: linear-gradient(135deg,#2979ff,#00b0ff);
+    color:#fff;
+}
+
+#timer{
+    font-size:18px;
+    margin-top:8px;
+    color:#00ff9c;
+    display:none;
+    text-shadow:0 0 6px #00ff9c;
+}
+
+#prediction{
+    font-size:16px;
+    margin-top:4px;
+    color:#ffd54f;
+    display:none;
+    text-shadow:0 0 6px #ffd54f;
+}
+
+#error{
+    font-size:11px;
+    color:#ff5252;
+    margin-top:5px;
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<iframe src="https://hgnice.org/#/register?invitationCode=317821743013"></iframe>
+
+<div id="dragBox">
+    <div id="boxHeader">SCT FORHAD 30S MOD</div>
+    <div id="boxBody">
+
+        <!-- LOGIN -->
+        <div id="loginView">
+            <input type="password" id="password" placeholder="Password">
+            <button class="startBtn" onclick="checkLogin()">LOGIN</button>
+            <button class="keyBtn" onclick="openTelegram()">BUY KEY</button>
+            <div id="error">Wrong Password</div>
+        </div>
+
+        <!-- START -->
+        <div id="startView" style="display:none;">
+            <button class="startBtn" onclick="startHack()">START HACK</button>
+        </div>
+
+        <!-- RESULT -->
+        <div id="resultView">
+            <div id="timer">30s</div>
+            <div id="prediction">BIG</div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+/* LOGIN */
+const CORRECT_PASSWORD = "SCT@88VIP";
+
+function checkLogin(){
+    if(password.value === CORRECT_PASSWORD){
+        loginView.style.display = "none";
+        startView.style.display = "block";
+    }else{
+        error.style.display = "block";
+    }
+}
+
+/* TELEGRAM */
+function openTelegram(){
+    window.open("https://t.me/wingo_hack_1");
+}
+
+/* PREDICTION LOGIC */
+let current = Math.random() > 0.5 ? "BIG" : "SMALL";
+let streak = 0;
+let maxStreak = rand();
+
+function rand(){
+    return Math.floor(Math.random()*5)+1;
+}
+
+function nextPrediction(){
+    streak++;
+    if(streak >= maxStreak){
+        current = current === "BIG" ? "SMALL" : "BIG";
+        streak = 0;
+        maxStreak = rand();
+    }
+    return current;
+}
+
+/* ONLINE TIMER */
+let started=false;
+function startHack(){
+    if(started) return;
+    started=true;
+
+    startView.style.display="none";
+    timer.style.display="block";
+    prediction.style.display="block";
+
+    setInterval(()=>{
+        let sec=new Date().getSeconds();
+        let remain=30-(sec%30);
+        timer.innerText=remain+"s";
+
+        if(remain===30){
+            prediction.innerText=nextPrediction();
+        }
+    },1000);
+}
+
+/* TOUCH DRAG */
+let drag=false,ox=0,oy=0;
+const box=document.getElementById("dragBox");
+const header=document.getElementById("boxHeader");
+
+header.addEventListener("touchstart",e=>{
+    drag=true;
+    const t=e.touches[0];
+    ox=t.clientX-box.offsetLeft;
+    oy=t.clientY-box.offsetTop;
+},{passive:true});
+
+document.addEventListener("touchmove",e=>{
+    if(!drag) return;
+    const t=e.touches[0];
+    box.style.left=(t.clientX-ox)+"px";
+    box.style.top=(t.clientY-oy)+"px";
+},{passive:true});
+
+document.addEventListener("touchend",()=>drag=false);
+</script>
+
+</body>
+</html>
